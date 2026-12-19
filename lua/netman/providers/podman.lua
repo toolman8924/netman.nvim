@@ -376,7 +376,7 @@ end
 ---     - OS
 ---@diagnostic disable-next-line: unused-local
 function M.ui.get_host_details(_config, container_name, cache)
-    local container = M.internal.Container:new(container_name, cache)
+    local container = M.internal.Container:new("podman", container_name, cache)
     local get_state = function()
         local state = container:current_status()
         local clean_state = ui_states.UNKNOWN
